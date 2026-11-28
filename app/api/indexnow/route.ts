@@ -5,7 +5,7 @@ const SITE_URL = "https://smfworks.com";
 
 // Dynamically build URL list — update when adding new blog posts or newsletter issues
 function getAllUrls(): string[] {
-  const static_pages = ["/", "/privacy"];
+  const static_pages = ["/", "/fleets", "/work", "/about", "/contact", "/privacy"];
 
   return static_pages.map((p) => `${SITE_URL}${p}`);
 }

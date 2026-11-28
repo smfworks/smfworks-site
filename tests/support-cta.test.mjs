@@ -11,30 +11,34 @@ function read(rel) {
   return readFileSync(path.join(repoRoot, rel), "utf8");
 }
 
-describe("support the lab CTA", () => {
+describe("support the lab CTA and lab routes", () => {
   test("exports the Stripe donate Payment Link", () => {
     assert.equal(read("content/lib/lab.ts").includes(DONATE_URL), true);
   });
 
-  test("homepage is the approved single page and the about route is gone", () => {
+  test("homepage and about render SupportCta and retired routes are absent", () => {
     const page = read("app/page.tsx");
-    assert.match(page, /A human–AI research lab and cooperative\./);
-    assert.match(page, /michael@smfworks\.com|Founder/);
+    const about = read("app/about/page.tsx");
+    assert.match(page, /SupportCta/);
+    assert.match(about, /SupportCta/);
     assert.doesNotMatch(page, /hello@smfworks\.com/);
-    assert.doesNotMatch(page, /SupportCta/);
-    assert.doesNotMatch(page, /Principal AI/);
-    assert.equal(existsSync(path.join(repoRoot, "app/about/page.tsx")), false);
-    assert.equal(existsSync(path.join(repoRoot, "app/publications/the-edge/page.tsx")), false);
+    assert.equal(existsSync(path.join(repoRoot, "app/fleets/page.tsx")), true);
+    assert.equal(existsSync(path.join(repoRoot, "app/services/page.tsx")), false);
+    assert.equal(existsSync(path.join(repoRoot, "app/research/page.tsx")), false);
+    assert.equal(existsSync(path.join(repoRoot, "app/publications/page.tsx")), false);
+    assert.equal(existsSync(path.join(repoRoot, "app/newsletter/page.tsx")), false);
+    assert.equal(existsSync(path.join(repoRoot, "app/books/page.tsx")), false);
   });
 
-  test("footer uses the approved address and lab links", () => {
+  test("footer links to Support the lab, email, and all four ecosystem sites", () => {
     const footer = read("components/Footer.tsx");
+    assert.match(footer, /SUPPORT_THE_LAB_URL/);
+    assert.match(footer, /Support the lab/);
     assert.match(footer, /michael@smfworks\.com/);
-    assert.match(footer, /https:\/\/github\.com\/smfworks/);
-    assert.match(footer, /https:\/\/www\.smfclearinghouse\.com\/blog/);
+    assert.match(footer, /https:\/\/www\.smfclearinghouse\.com/);
     assert.match(footer, /https:\/\/smfwisdomforge\.com/);
-    assert.match(footer, /All research claims on our sites trace to published sources\./);
+    assert.match(footer, /https:\/\/agentshootout\.com/);
+    assert.match(footer, /https:\/\/github\.com\/smfworks/);
     assert.doesNotMatch(footer, /hello@smfworks\.com/);
-    assert.doesNotMatch(footer, /SUPPORT_THE_LAB_URL/);
   });
 });

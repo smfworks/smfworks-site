@@ -24,7 +24,13 @@ export default function Button({
   className,
   external,
 }: ButtonProps) {
-  const classes = [VARIANT_CLASS[variant], className].filter(Boolean).join(" ");
+  const classes = [
+    VARIANT_CLASS[variant],
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forge-ember focus-visible:ring-offset-2 focus-visible:ring-offset-forge-navy",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const isExternal = external || href.startsWith("http") || href.startsWith("mailto:");
 
   if (isExternal) {

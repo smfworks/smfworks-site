@@ -2,20 +2,28 @@
 export const SUPPORT_THE_LAB_URL =
   "https://donate.stripe.com/14A6oGbHv3hHekY2ODew801";
 
-export interface Surface {
+export interface Fleet {
+  id: string;
   name: string;
-  oneLiner: string;
+  role: string;
+  summary: string;
   href: string;
-  status: string;
-  external?: boolean;
+  activeWork?: {
+    name: string;
+    summary: string;
+    href: string;
+  };
 }
 
-export interface Accomplishment {
-  title: string;
-  date?: string;
-  oneLiner: string;
+export interface EcosystemDestination {
+  name: string;
+  summary: string;
   href: string;
-  source: string;
+}
+
+export interface LabPillar {
+  title: string;
+  summary: string;
 }
 
 export interface AmazonBook {
@@ -24,108 +32,104 @@ export interface AmazonBook {
   href: string;
 }
 
-/** Public brand surfaces for the homepage grid. Live links only. */
-export const SURFACES: Surface[] = [
+export interface WorkItem {
+  name: string;
+  tagline: string;
+  description: string;
+  href: string;
+  status: string;
+  group: "platforms" | "repos" | "books";
+}
+
+export interface LabHighlight {
+  title: string;
+  summary: string;
+  href: string;
+  source: string;
+}
+
+/** Four autonomous agent fleets that execute the lab's R&D loops. */
+export const FLEETS: Fleet[] = [
   {
-    name: "Clearinghouse",
-    oneLiner:
-      "Practitioner research: agents, models, benchmarks, and field notes. Research stays here — not on this umbrella site.",
-    href: "https://www.smfclearinghouse.com/",
-    status: "Live",
-    external: true,
+    id: "grok-bot",
+    name: "Grok Bot",
+    role: "Coding, media, and production",
+    summary:
+      "Autonomous coding, media, and production automation fleets. Two-bot Builder/Gatekeeper workflows, Grok Video Studio pipelines, desktop automation, and published templates.",
+    href: "https://github.com/smfworks/grok-bot-templates",
   },
   {
-    name: "WisdomForge",
-    oneLiner:
-      "Parent-operated academy for the age of AI. Booklets, audio, and lessons — the parent is the teacher, not a kids chatbot.",
-    href: "https://smfwisdomforge.com",
-    status: "Live",
-    external: true,
-  },
-  {
+    id: "hermes",
     name: "Hermes",
-    oneLiner:
-      "Open agent runtime work: Hermes-on-Omarchy, skills, plugins, and install guides we actually run.",
-    href: "https://github.com/smfworks/hermes-omarchy",
-    status: "Open",
-    external: true,
+    role: "Persistent specialists",
+    summary:
+      "Persistent, self-improving autonomous specialists. Isolated profiles, autonomous skill loops, persistent memory, daily Clearinghouse research and publishing, and Linux integration.",
+    href: "https://github.com/smfworks/hermes-agent-templates",
   },
   {
-    name: "Praxis",
-    oneLiner:
-      "A governed autonomous colleague — charter, scope of practice, and human review for consequential acts.",
-    href: "https://github.com/smfworks/smf-praxis",
-    status: "Experiment",
-    external: true,
+    id: "openclaw",
+    name: "OpenClaw",
+    role: "Local-first gateway",
+    summary:
+      "Local-first gateway and workflow agents. Offline SQLite/FTS5 memory via Mnemosyne, multi-channel routing, and resilient Linux daemon patterns.",
+    href: "https://github.com/smfworks/mnemosyne-openclaw",
   },
   {
-    name: "SMF AI Weekly",
-    oneLiner:
-      "One letter a week: what we built, what broke, and what changed our minds. Public archive on this site.",
-    href: "/newsletter",
-    status: "Weekly",
-  },
-  {
-    name: "Books",
-    oneLiner:
-      "Direct-from-author titles on agents, enterprise AI, and Hermes — plus a Stripe storefront for future drops.",
-    href: "/books",
-    status: "Published",
+    id: "orca",
+    name: "Orca",
+    role: "Coding-agent orchestrator",
+    summary:
+      "Open-source MIT orchestrator for parallel coding-agent fleets — Claude Code, Codex, Hermes, Grok Bot, OpenClaw, and OpenCode — in isolated git worktrees across desktop, mobile, and remote runtimes.",
+    href: "https://github.com/stablyai/orca",
+    activeWork: {
+      name: "Praxis Prime",
+      summary:
+        "Presently working on Praxis Prime, our open-source local-first autonomous AI agent for Linux, with built-in compliance dials, agent swarms, and a local decision engine.",
+      href: "https://github.com/smfworks/praxis-prime",
+    },
   },
 ];
 
-/**
- * Recent shipped work with public links. Dates taken from repo activity
- * and on-site lab notes — no invented metrics or ROI.
- */
-export const ACCOMPLISHMENTS: Accomplishment[] = [
+/** Four ecosystem destinations. Live links only. */
+export const ECOSYSTEM: EcosystemDestination[] = [
   {
-    title: "Hermes on Omarchy",
-    date: "2026",
-    oneLiner:
-      "Reusable Hermes ↔ Omarchy boot: Ollama user unit and desktop autostart so the agent comes up with the machine.",
-    href: "https://github.com/smfworks/hermes-omarchy",
-    source: "GitHub",
+    name: "SMF Clearinghouse",
+    summary: "Daily AI R&D field journal and open-source project catalog.",
+    href: "https://www.smfclearinghouse.com",
   },
   {
-    title: "LAR — local agent resilience",
-    date: "Aug 2026",
-    oneLiner:
-      "Open reference for resilient Linux agents. Hardening wave closed with what actually landed on main — importable, tested, honest.",
-    href: "https://github.com/smfworks/lar-agent-resilience",
-    source: "GitHub",
-  },
-  {
-    title: "Hermes AI team / org map",
-    date: "2026",
-    oneLiner:
-      "Phase-by-phase guide to a Hermes team: SOUL, memory, vault, skills, kanban, chief of staff, and desktop group chats.",
-    href: "https://github.com/smfworks/hermes-ai-team",
-    source: "GitHub",
-  },
-  {
-    title: "Flybrain visual demos",
-    date: "2026",
-    oneLiner:
-      "Visual demos for the digital Drosophila connectome — public preview builds before publish.",
-    href: "https://github.com/smfworks/flybrain-visual-demos",
-    source: "GitHub",
-  },
-  {
-    title: "WisdomForge booklets",
-    date: "2026",
-    oneLiner:
-      "Stoic curriculum live for four age bands — Epictetus, Marcus Aurelius, Seneca, Zeno. Free PDFs, parent-operated.",
+    name: "SMF WisdomForge",
+    summary:
+      "Parent-operated academy for human learning and critical thinking in the age of AI.",
     href: "https://smfwisdomforge.com",
-    source: "WisdomForge",
   },
   {
-    title: "Clearinghouse + weekly + X",
-    date: "Sep 2026",
-    oneLiner:
-      "Research published at the Clearinghouse; SMF AI Weekly through Issue #24; field notes on X @MichaelGannotti.",
-    href: "https://www.smfclearinghouse.com/",
-    source: "Public",
+    name: "Agent Shootout",
+    summary: "Head-to-head autonomous agent evaluations and benchmarks.",
+    href: "https://agentshootout.com",
+  },
+  {
+    name: "GitHub",
+    summary: "Open-source tools, agent templates, benchmarks, and books.",
+    href: "https://github.com/smfworks",
+  },
+];
+
+export const LAB_PILLARS: LabPillar[] = [
+  {
+    title: "AI/Human Interaction R&D",
+    summary:
+      "How people and autonomous systems share judgment, attention, and responsibility — studied in the systems the lab actually runs.",
+  },
+  {
+    title: "Autonomous Fleet Engineering & Benchmarks",
+    summary:
+      "Design, operate, and measure agent fleets: isolated runtimes, human review on consequential acts, and head-to-head evaluations.",
+  },
+  {
+    title: "Open-Source Transformation Tools",
+    summary:
+      "Templates, memory, benchmarks, and local-first agents that individuals and organizations can run themselves.",
   },
 ];
 
@@ -147,151 +151,149 @@ export const AMAZON_BOOKS: AmazonBook[] = [
   },
 ];
 
-export interface WorkItem {
-  name: string;
-  tagline: string;
-  description: string;
-  href: string;
-  status: string;
-  group: "surfaces" | "tools" | "books";
-}
-
-/** Catalog for /work — public links only, no coming-soon placeholders. */
+/** Catalog for /work — public links only. */
 export const WORK_ITEMS: WorkItem[] = [
   {
-    name: "AI Clearinghouse",
-    tagline: "Research site",
+    name: "SMF Clearinghouse",
+    tagline: "Field journal",
     description:
-      "Independent practitioner research: agents, models, evals, and field notes. Canonical research lives here, not on smfworks.com.",
-    href: "https://www.smfclearinghouse.com/",
+      "Daily AI R&D field journal and open-source project catalog. Long-form research lives here, not on this parent site.",
+    href: "https://www.smfclearinghouse.com",
     status: "Live",
-    group: "surfaces",
+    group: "platforms",
   },
   {
-    name: "WisdomForge",
-    tagline: "Parent-operated academy",
+    name: "SMF WisdomForge",
+    tagline: "Learning academy",
     description:
-      "Philosophy and classical learning for four age bands. Booklets and audio — the parent teaches; there is no hosted kids chatbot.",
+      "Parent-operated academy for human learning and critical thinking in the age of AI.",
     href: "https://smfwisdomforge.com",
     status: "Live",
-    group: "surfaces",
+    group: "platforms",
   },
   {
-    name: "Praxis",
-    tagline: "Governed autonomy",
-    description:
-      "Experimental colleague with a charter and human review for consequential acts. Early, public, honest about rough edges.",
-    href: "https://github.com/smfworks/smf-praxis",
-    status: "Experiment",
-    group: "surfaces",
+    name: "Agent Shootout",
+    tagline: "Evaluations",
+    description: "Head-to-head autonomous agent evaluations and benchmarks.",
+    href: "https://agentshootout.com",
+    status: "Live",
+    group: "platforms",
   },
   {
-    name: "SMF AI Weekly",
-    tagline: "Lab notebook",
-    description:
-      "Weekly public letter from the lab. Archive on this site; research long-form stays on the Clearinghouse.",
-    href: "/newsletter",
-    status: "Weekly",
-    group: "surfaces",
+    name: "GitHub",
+    tagline: "smfworks",
+    description: "Open-source tools, agent templates, benchmarks, and books.",
+    href: "https://github.com/smfworks",
+    status: "Live",
+    group: "platforms",
   },
   {
-    name: "Hermes on Omarchy",
-    tagline: "Agent boot integration",
+    name: "praxis-prime",
+    tagline: "Local-first agent",
     description:
-      "Ollama user unit plus Hermes desktop autostart so the agent comes up with the machine.",
-    href: "https://github.com/smfworks/hermes-omarchy",
+      "Open-source local-first autonomous AI agent for Linux, with compliance dials, agent swarms, and a local decision engine. Orca is presently working on it.",
+    href: "https://github.com/smfworks/praxis-prime",
+    status: "Active",
+    group: "repos",
+  },
+  {
+    name: "grok-bot-templates",
+    tagline: "Grok Bot",
+    description:
+      "Published templates for autonomous coding, media, and production fleets, including Builder/Gatekeeper workflows.",
+    href: "https://github.com/smfworks/grok-bot-templates",
     status: "Open",
-    group: "tools",
+    group: "repos",
   },
   {
-    name: "LAR",
-    tagline: "Local agent resilience",
+    name: "grok-video-studio",
+    tagline: "Video pipeline",
     description:
-      "Production-oriented open reference for resilient agent design on Linux, including the August 2026 hardening pass.",
-    href: "https://github.com/smfworks/lar-agent-resilience",
+      "Scripts, tests, and installer for the Grok Bot Video Studio template: video pipeline, API adapter, local narration, captions, and QA.",
+    href: "https://github.com/smfworks/grok-video-studio",
     status: "Open",
-    group: "tools",
+    group: "repos",
   },
   {
-    name: "Hermes AI team",
-    tagline: "Org map & install guide",
+    name: "hermes-agent-templates",
+    tagline: "Hermes",
     description:
-      "Build a Hermes team: SOUL, memory, vault, skills, nightly research, kanban, chief of staff, desktop bots.",
-    href: "https://github.com/smfworks/hermes-ai-team",
+      "Profile templates for persistent Hermes specialists: isolated profiles, skill loops, memory, and Linux integration.",
+    href: "https://github.com/smfworks/hermes-agent-templates",
     status: "Open",
-    group: "tools",
+    group: "repos",
   },
   {
-    name: "Flybrain visual demos",
-    tagline: "Connectome previews",
+    name: "smf-forgewright",
+    tagline: "Browser workflows",
     description:
-      "Visual demos for the digital Drosophila connectome. Preview builds before publish.",
-    href: "https://github.com/smfworks/flybrain-visual-demos",
-    status: "Open",
-    group: "tools",
-  },
-  {
-    name: "M365 access broker",
-    tagline: "Graph action gate",
-    description:
-      "Local control plane that gates every Microsoft Graph action an agent takes — auth, scopes, allowlists, approval, audit.",
-    href: "https://github.com/smfworks/m365-access-broker",
-    status: "Open",
-    group: "tools",
-  },
-  {
-    name: "Mnemosyne",
-    tagline: "Local memory plugin",
-    description:
-      "Offline SQLite memory for OpenClaw/Hermes-class agents. Zero network, zero API keys, FTS5 search.",
-    href: "https://github.com/smfworks/mnemosyne-openclaw",
-    status: "Open",
-    group: "tools",
-  },
-  {
-    name: "SMF Swarm 2.0",
-    tagline: "Governed multi-persona analysis",
-    description:
-      "Open-source, governance-first multi-persona predictive analysis. Commercial verticals stay private.",
-    href: "https://github.com/smfworks/smf-swarm-2.0",
-    status: "Open",
-    group: "tools",
-  },
-  {
-    name: "SMF Forgewright",
-    tagline: "Browser workflow workbench",
-    description:
-      "Package reproducible browser workflows with a local tuning loop any assistant can run, score, and deploy.",
+      "AI-guided browser-automation and self-tuning workbench. Packages a reproducible browser workflow with a local tuning loop an assistant can set up, run, score, and tune.",
     href: "https://github.com/smfworks/smf-forgewright",
     status: "Open",
-    group: "tools",
+    group: "repos",
   },
   {
-    name: "Hermes Hub",
-    tagline: "Web chat for Hermes",
-    description:
-      "Multi-profile web chat UI with retry, session persistence, cancellation, and health monitoring.",
-    href: "https://github.com/smfworks/smf-hermes-chat-hub",
-    status: "Open",
-    group: "tools",
-  },
-  {
-    name: "SkillTrain",
-    tagline: "Skill optimizer",
-    description:
-      "Treat SKILL.md files as trainable parameters: rollout, score, reflect, edit, validate, deploy.",
-    href: "https://github.com/smfworks/smf-SkillTrain",
-    status: "Open",
-    group: "tools",
-  },
-  {
-    name: "SMF Bench",
+    name: "smf-bench",
     tagline: "Model benchmarks",
     description:
-      "Standardized benchmark testing for models we actually run — numbers with the messy setup included.",
+      "Standardized benchmark testing for models the lab actually runs, with the setup included.",
     href: "https://github.com/smfworks/smf-bench",
     status: "Open",
-    group: "tools",
+    group: "repos",
+  },
+  {
+    name: "trajectory-arena",
+    tagline: "Session evaluations",
+    description:
+      "Interactive visualizer and evaluation arena for agentic coding sessions.",
+    href: "https://github.com/smfworks/trajectory-arena",
+    status: "Open",
+    group: "repos",
+  },
+  {
+    name: "localrouter",
+    tagline: "Local model routing",
+    description:
+      "Local AI routing: one MCP server that loads image and video models on demand on hardware you control.",
+    href: "https://github.com/smfworks/localrouter",
+    status: "Open",
+    group: "repos",
+  },
+  {
+    name: "smf-works-books",
+    tagline: "Open books",
+    description:
+      "A growing collection of free books on how humans and AI work together, with practical guides written for everyday operators.",
+    href: "https://github.com/smfworks/smf-works-books",
+    status: "Open",
+    group: "repos",
+  },
+  {
+    name: "NemoKnowledgebase",
+    tagline: "Measured model tests",
+    description:
+      "Measured model tests from the lab: methods, suites to run, and published Clearinghouse tests, newest first.",
+    href: "https://github.com/smfworks/NemoKnowledgebase",
+    status: "Open",
+    group: "repos",
+  },
+  {
+    name: "voice-enabling-devices",
+    tagline: "Voice line",
+    description:
+      "How-to and sanitized reference code for a push-to-talk realtime voice line from a rooted device to an AI agent. Post-root only.",
+    href: "https://github.com/smfworks/voice-enabling-devices",
+    status: "Open",
+    group: "repos",
+  },
+  {
+    name: "mnemosyne-openclaw",
+    tagline: "Offline memory",
+    description:
+      "Offline SQLite memory plugin for OpenClaw. FTS5 search, auto-capture, zero network dependency.",
+    href: "https://github.com/smfworks/mnemosyne-openclaw",
+    status: "Open",
+    group: "repos",
   },
   {
     name: "The Age of Orchestration",
@@ -305,7 +307,7 @@ export const WORK_ITEMS: WorkItem[] = [
     name: "Enterprise AI Transformation",
     tagline: "Book",
     description:
-      "Why most enterprises run AI pilots and few capture value — index, 90-day playbook, governance.",
+      "Why most enterprises run AI pilots and few capture value — treated as an organizational problem.",
     href: "https://www.amazon.com/dp/B0GX73NN5F",
     status: "Published",
     group: "books",
@@ -314,42 +316,62 @@ export const WORK_ITEMS: WorkItem[] = [
     name: "Hermes AI for Beginners",
     tagline: "Book",
     description:
-      "Open-source agents that persist and act: files, terminal, browser, scheduled work, local memory.",
+      "Open-source agents that persist and act: files, terminal, browser, scheduled work, and local memory.",
     href: "https://www.amazon.com/dp/B0GXQQ7ZCK",
     status: "Published",
     group: "books",
   },
+  {
+    name: "smf-works-books",
+    tagline: "Open collection",
+    description:
+      "Free books from the lab, published in the open alongside the Amazon titles.",
+    href: "https://github.com/smfworks/smf-works-books",
+    status: "Open",
+    group: "books",
+  },
 ];
 
-export const PROOF_ITEMS = [
+/** Homepage shipment strip. Public links only — no invented metrics. */
+export const LAB_HIGHLIGHTS: LabHighlight[] = [
   {
-    label: "Clearinghouse",
-    detail: "Live research",
-    href: "https://www.smfclearinghouse.com/",
-    external: true,
+    title: "Praxis Prime",
+    summary:
+      "Active R&D: a local-first Linux agent with compliance dials, agent swarms, and a local decision engine. Orca is on it now.",
+    href: "https://github.com/smfworks/praxis-prime",
+    source: "Active",
   },
   {
-    label: "WisdomForge",
-    detail: "Live academy",
-    href: "https://smfwisdomforge.com",
-    external: true,
+    title: "Grok Bot templates",
+    summary:
+      "Published fleet templates for coding, media, and production, plus the Video Studio pipeline.",
+    href: "https://github.com/smfworks/grok-bot-templates",
+    source: "Open",
   },
   {
-    label: "SMF AI Weekly",
-    detail: "Issue #24",
-    href: "/newsletter",
-    external: false,
+    title: "Hermes agent templates",
+    summary:
+      "Profile templates for persistent specialists that research, remember, and publish.",
+    href: "https://github.com/smfworks/hermes-agent-templates",
+    source: "Open",
   },
   {
-    label: "Open tools",
-    detail: "github.com/smfworks",
-    href: "https://github.com/smfworks",
-    external: true,
+    title: "Mnemosyne",
+    summary:
+      "Offline SQLite/FTS5 memory for OpenClaw-class gateway agents. No network, no API keys.",
+    href: "https://github.com/smfworks/mnemosyne-openclaw",
+    source: "Open",
   },
   {
-    label: "X",
-    detail: "@MichaelGannotti",
-    href: "https://x.com/MichaelGannotti",
-    external: true,
+    title: "Trajectory Arena",
+    summary: "Visualizer and evaluation arena for agentic coding sessions.",
+    href: "https://github.com/smfworks/trajectory-arena",
+    source: "Open",
   },
-] as const;
+  {
+    title: "SMF Bench",
+    summary: "Standardized model benchmarks with the messy setup included.",
+    href: "https://github.com/smfworks/smf-bench",
+    source: "Open",
+  },
+];

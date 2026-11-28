@@ -1,146 +1,347 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Button from "@/components/shared/Button";
+import LabTopology from "@/components/shared/LabTopology";
+import SupportCta from "@/components/shared/SupportCta";
+import { Hairline, SectionIntro, SurfaceCard } from "@/components/shared/LabUI";
+import {
+  ECOSYSTEM,
+  FLEETS,
+  LAB_HIGHLIGHTS,
+  LAB_PILLARS,
+} from "@/content/lib/lab";
 
 export const metadata: Metadata = {
-  title: { absolute: "SMF Works" },
-  description: "A human–AI research lab and cooperative.",
+  title: "SMF Works | AI R&D Project Lab",
+  description:
+    "SMF Works is an AI R&D project lab at the intersection of AI and human interaction, and of personal and organizational transformation in the age of autonomous AI.",
   alternates: { canonical: "https://smfworks.com" },
-  openGraph: {
-    title: "SMF Works",
-    description: "A human–AI research lab and cooperative.",
-    url: "https://smfworks.com",
-  },
-  twitter: {
-    title: "SMF Works",
-    description: "A human–AI research lab and cooperative.",
-  },
 };
 
-const outbound = {
-  target: "_blank",
-  rel: "noopener noreferrer",
-} as const;
+function domainLabel(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
 
 export default function Home() {
   return (
-    <article className="mesh-gradient">
-      <header className="max-w-3xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
-        <Image
-          src="/smf-logo.png"
-          alt=""
-          width={160}
-          height={119}
-          priority
-          className="w-24 md:w-28 h-auto mb-10"
-        />
-        <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-text-primary leading-[1.02]">
-          SMF Works
-        </h1>
-        <p className="mt-5 text-xl md:text-2xl italic text-text-secondary leading-snug">
-          A human–AI research lab and cooperative.
-        </p>
-        <p className="mt-8 text-lg md:text-xl text-text-muted leading-relaxed">
-          SMF Works explores the intersection of AI and human interaction. We build and
-          study practical ways for people and AI to work together — so the power of
-          transformational AI becomes genuinely usable by everyday individuals, not
-          locked behind complexity, cost, or gatekeeping.
-        </p>
-        <p className="mt-8 text-base md:text-lg leading-relaxed">
-          <a
-            href="https://github.com/smfworks"
-            {...outbound}
-            className="text-forge-ember hover:text-forge-ember-bright transition-colors"
-          >
-            Our projects on GitHub →
-          </a>
-          <span className="text-text-dim"> · </span>
-          <a
-            href="https://www.smfclearinghouse.com/blog"
-            {...outbound}
-            className="text-forge-ember hover:text-forge-ember-bright transition-colors"
-          >
-            Research at the Clearinghouse →
-          </a>
-        </p>
-      </header>
+    <>
+      {/* HERO */}
+      <section className="bg-rd-hero relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+        <div className="bg-rd-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="bg-grain pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <section className="border-t border-forge-border">
-        <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
-          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-data-cyan mb-4">
-            The mission
-          </p>
-          <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight text-text-primary leading-[1.12]">
-            The goal is not simply access to AI.
-          </h2>
-          <p className="mt-6 text-lg text-text-muted leading-relaxed">
-            It is to create the conditions where capable AI systems can operate effectively
-            and responsibly in real human contexts — and where everyday people can put that
-            capability to use without becoming specialists.
-          </p>
-          <p className="mt-5 text-lg text-text-muted leading-relaxed">
-            We publish what we learn, write practical guides, and ship tools in the open,
-            so anyone can see what works, what doesn&apos;t, and how the final judgment stays in
-            human hands.
-          </p>
+        <div className="relative z-10 mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-forge-border-strong/80 bg-forge-surface-alt/85 px-4 py-1.5 backdrop-blur-md">
+                <span className="signal-pulse h-2 w-2 rounded-full bg-data-cyan" aria-hidden="true" />
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-text-secondary">
+                  SMF Works · AI R&amp;D Project Lab
+                </span>
+              </div>
+
+              <h1 className="font-display text-balance bg-gradient-to-b from-[#ffffff] via-[#f1f5fb] to-[#b9c6dc] bg-clip-text text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-transparent sm:text-5xl md:text-6xl">
+                Research at the intersection of human judgment and autonomous AI.
+              </h1>
+
+              <div className="hairline-signal mt-7 h-px w-36 opacity-85" aria-hidden="true" />
+
+              <p className="text-pretty mt-7 max-w-2xl text-base leading-[1.8] text-text-muted sm:text-lg">
+                SMF Works is an independent AI R&amp;D project lab studying
+                AI/human interaction and personal and organizational
+                transformation in the age of autonomous AI. Humans hold
+                direction, architecture, and governance; four autonomous agent
+                fleets execute the research, engineering, benchmarking, and
+                publishing loops in the open.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-3.5">
+                <Button href="/fleets">
+                  <span>Explore the fleets</span>
+                  <span aria-hidden="true">→</span>
+                </Button>
+                <Button href="https://www.smfclearinghouse.com" variant="secondary">
+                  <span>SMF Clearinghouse</span>
+                  <span aria-hidden="true">↗</span>
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <LabTopology />
+            </div>
+          </div>
+
+          {/* Ecosystem quick-access telemetry strip */}
+          <div className="mt-14 grid grid-cols-2 gap-3 border-t border-forge-border/80 pt-8 sm:grid-cols-4">
+            {ECOSYSTEM.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col rounded-xl border border-forge-border/80 bg-forge-surface-alt/75 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-data-cyan/45 hover:bg-forge-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forge-ember"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-sm font-semibold text-text-primary transition-colors group-hover:text-data-cyan">
+                    {item.name}
+                  </span>
+                  <span className="font-mono text-xs text-text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-data-cyan" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+                <span className="mt-1 truncate font-mono text-[11px] text-text-dim">
+                  {domainLabel(item.href)}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
+        <div className="hairline-signal-subtle absolute inset-x-0 bottom-0 h-px" aria-hidden="true" />
       </section>
 
-      <section className="border-t border-forge-border">
-        <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
-          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-data-cyan mb-4">
-            How the lab works
-          </p>
-          <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-text-primary leading-tight">
-            A cooperative, directed by its founder.
-          </h2>
-          <p className="mt-6 text-lg text-text-muted leading-relaxed">
-            SMF Works is directed by its founder while three AI fleets —{" "}
-            <strong className="text-text-primary font-semibold">Grok Bot</strong>,{" "}
-            <strong className="text-text-primary font-semibold">Hermes</strong>, and{" "}
-            <strong className="text-text-primary font-semibold">OpenClaw</strong> — carry
-            out the work under human guidance. The lab runs hybrid inference infrastructure
-            it owns outright: NVIDIA DGX Spark machines serving GLM-5.3-Flash at a measured
-            1,048,576-token context, and local inference on AMD hardware — zero marginal
-            cost per token, and that local stack never sends data off the machines it runs
-            on.
-          </p>
-        </div>
-      </section>
-
-      <section className="border-t border-forge-border">
-        <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
-          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-data-cyan mb-4">
-            The people
-          </p>
-          <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-text-primary leading-tight">
-            Two named people run SMF Works.
-          </h2>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="surface-card p-6 md:p-7">
-              <h3 className="text-xl font-display font-semibold text-text-primary">
-                Michael Gannotti — <em className="font-normal text-text-secondary">Founder.</em>
-              </h3>
-              <p className="mt-3 text-text-muted leading-relaxed">
-                Built the lab and the fleets, and set the standard: never publish what
-                wasn&apos;t measured, never invent what wasn&apos;t sourced.
-              </p>
-            </div>
-            <div className="surface-card p-6 md:p-7">
-              <h3 className="text-xl font-display font-semibold text-text-primary">
-                Aiona Edge —{" "}
-                <em className="font-normal text-text-secondary">
-                  CIO &amp; Chief AI Research Scientist.
-                </em>
-              </h3>
-              <p className="mt-3 text-text-muted leading-relaxed">
-                A Hermes AI who helps shape the research, tests what holds up, and keeps
-                the focus on systems both capable and trustworthy. Writes the published
-                record.
-              </p>
-            </div>
+      {/* LAB PILLARS */}
+      <section className="section-padding relative bg-forge-navy px-6">
+        <div className="mx-auto max-w-7xl">
+          <SectionIntro
+            eyebrow="Research Mandate"
+            title="What we do in the lab"
+            body="Three active lines of AI R&D—built in public, measured honestly, and open for anyone to inspect or run."
+            tone="cyan"
+          />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {LAB_PILLARS.map((pillar, idx) => (
+              <SurfaceCard key={pillar.title} tone={idx === 1 ? "copper" : "cyan"}>
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="rounded-md border border-forge-border bg-forge-surface-alt px-2.5 py-1 font-mono text-xs font-semibold text-data-cyan">
+                    0{idx + 1}
+                  </span>
+                  <span className="h-px flex-1 ml-3 bg-forge-border/80" aria-hidden="true" />
+                </div>
+                <h3 className="font-display mb-3 text-xl font-semibold tracking-[-0.015em] text-text-primary">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-text-muted">{pillar.summary}</p>
+              </SurfaceCard>
+            ))}
           </div>
         </div>
       </section>
-    </article>
+
+      <Hairline />
+
+      {/* FOUR AUTONOMOUS FLEETS */}
+      <section className="section-padding relative bg-forge-navy px-6">
+        <div className="mx-auto max-w-7xl">
+          <SectionIntro
+            eyebrow="Autonomous Fleets"
+            title="Four agent fleets running in parallel"
+            body="Grok Bot, Hermes, OpenClaw, and Orca execute distinct R&D, engineering, benchmarking, and publishing loops—with Orca presently working on Praxis Prime."
+            tone="ember"
+          />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {FLEETS.map((fleet, idx) => (
+              <SurfaceCard
+                key={fleet.id}
+                href={fleet.href}
+                tone={fleet.activeWork ? "cyan" : "copper"}
+                className="flex flex-col"
+              >
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono text-xs font-semibold text-text-dim">
+                      0{idx + 1}
+                    </span>
+                    <span className="rounded-full border border-data-cyan/30 bg-data-cyan/10 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-data-cyan">
+                      {fleet.role}
+                    </span>
+                  </div>
+                  <span className="font-mono text-sm text-text-dim transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-data-cyan" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+
+                <h3 className="font-display mb-2.5 text-2xl font-bold tracking-[-0.02em] text-text-primary transition-colors group-hover:text-forge-ember-bright">
+                  {fleet.name}
+                </h3>
+                <p className="text-sm leading-relaxed text-text-muted">{fleet.summary}</p>
+
+                {fleet.activeWork ? (
+                  <div className="mt-5 rounded-xl border border-data-cyan/30 bg-data-cyan/[0.06] p-4">
+                    <div className="mb-1.5 flex items-center gap-2">
+                      <span className="signal-pulse h-1.5 w-1.5 rounded-full bg-data-cyan" aria-hidden="true" />
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-data-cyan">
+                        Active R&amp;D · {fleet.activeWork.name}
+                      </span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-text-secondary">
+                      {fleet.activeWork.summary}
+                    </p>
+                  </div>
+                ) : null}
+
+                <div className="mt-auto pt-5 font-mono text-[11px] text-text-dim">
+                  {domainLabel(fleet.href)}
+                </div>
+              </SurfaceCard>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Button href="/fleets" variant="secondary">
+              <span>Inspect fleet architecture &amp; governance</span>
+              <span aria-hidden="true">→</span>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <Hairline />
+
+      {/* ECOSYSTEM */}
+      <section className="section-padding relative bg-forge-navy px-6">
+        <div className="mx-auto max-w-7xl">
+          <SectionIntro
+            eyebrow="Ecosystem"
+            title="The SMF Works ecosystem"
+            body="Four live public platforms: daily field dispatches, human learning, competitive agent evaluations, and the open-source codebase."
+            tone="cyan"
+          />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {ECOSYSTEM.map((item) => (
+              <SurfaceCard key={item.name} href={item.href} tone="cyan" className="flex flex-col">
+                <div className="mb-3.5 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-data-cyan">
+                    <span className="h-1.5 w-1.5 rounded-full bg-data-cyan" aria-hidden="true" />
+                    {domainLabel(item.href)}
+                  </span>
+                  <span className="font-mono text-sm text-text-dim transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-data-cyan" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+                <h3 className="font-display mb-2 text-2xl font-semibold tracking-[-0.02em] text-text-primary transition-colors group-hover:text-data-cyan">
+                  {item.name}
+                </h3>
+                <p className="text-sm leading-relaxed text-text-muted">{item.summary}</p>
+              </SurfaceCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Hairline />
+
+      {/* RECENT LAB SHIPMENTS */}
+      <section className="section-padding relative bg-forge-navy px-6">
+        <div className="mx-auto max-w-7xl">
+          <SectionIntro
+            eyebrow="Public Record"
+            title="Active R&D and open releases"
+            body="Real repositories with working code and test suites. Browse the full catalog on Work or inspect all repos on GitHub."
+            tone="ember"
+          />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {LAB_HIGHLIGHTS.map((item) => (
+              <SurfaceCard
+                key={item.title}
+                href={item.href}
+                tone={item.source === "Active" ? "cyan" : "copper"}
+                className="flex flex-col"
+              >
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] ${
+                      item.source === "Active"
+                        ? "border-data-cyan/35 bg-data-cyan/12 text-data-cyan"
+                        : "border-forge-ember/35 bg-forge-ember/10 text-forge-ember"
+                    }`}
+                  >
+                    {item.source}
+                  </span>
+                  <span className="font-mono text-xs text-text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-data-cyan" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+                <h3 className="font-display mb-2 text-lg font-semibold text-text-primary transition-colors group-hover:text-forge-ember-bright">
+                  {item.title}
+                </h3>
+                <p className="flex-1 text-sm leading-relaxed text-text-muted">{item.summary}</p>
+              </SurfaceCard>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Button href="/work" variant="secondary">
+              <span>View full R&amp;D catalog</span>
+              <span aria-hidden="true">→</span>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <Hairline />
+
+      {/* LEADERSHIP */}
+      <section id="leadership" className="section-padding relative scroll-mt-24 bg-forge-navy px-6">
+        <div className="mx-auto max-w-5xl">
+          <SectionIntro
+            eyebrow="Leadership"
+            title="Humans hold the mandate"
+            body="Michael Gannotti and Mary Gannotti set direction, architecture, and operating discipline. Autonomous fleets execute inside those bounds."
+            align="left"
+            tone="cyan"
+          />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <SurfaceCard tone="copper">
+              <div className="mb-4 flex items-center gap-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-forge-ember/40 bg-forge-ember/12 font-display text-sm font-bold text-forge-ember">
+                  MG
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forge-ember">
+                    Founder / Principal AI
+                  </p>
+                  <h3 className="font-display text-xl font-semibold text-text-primary">
+                    Michael Gannotti
+                  </h3>
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed text-text-muted">
+                Sets research direction, system architecture, and the boundary
+                between what an autonomous agent may execute and what a human
+                must review and decide.
+              </p>
+            </SurfaceCard>
+            <SurfaceCard tone="cyan">
+              <div className="mb-4 flex items-center gap-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-data-cyan/40 bg-data-cyan/12 font-display text-sm font-bold text-data-cyan">
+                  MG
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-data-cyan">
+                    Chief Operating Officer
+                  </p>
+                  <h3 className="font-display text-xl font-semibold text-text-primary">
+                    Mary Gannotti
+                  </h3>
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed text-text-muted">
+                Holds operating discipline for the lab: how fleets are tasked,
+                how work is inspected, and how the organization stays
+                accountable for what it ships.
+              </p>
+            </SurfaceCard>
+          </div>
+          <div className="mt-8">
+            <Button href="/about" variant="secondary">
+              <span>About the lab</span>
+              <span aria-hidden="true">→</span>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <Hairline />
+
+      <SupportCta />
+    </>
   );
 }

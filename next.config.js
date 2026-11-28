@@ -32,8 +32,58 @@ const nextConfig = {
         destination: "/drj/testing-minimax-m3-frontier-model-one-morning",
         permanent: true,
       },
-      // Clearinghouse catalog and tools live on smfclearinghouse.com.
-      // First-party pages removed in the single-page reorg are not redirected.
+      // Canonical site reshaping: company/project content lives on smfworks.com;
+      // clearinghouse catalog and tools live on smfclearinghouse.com.
+      {
+        source: "/projects",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/projects/:path*",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/dev",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/dev/:path*",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/skills-archived",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/skills-archived/:path*",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/services-archived",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/services-archived/:path*",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/pay-archived",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/pay-archived/:path*",
+        destination: "/work",
+        permanent: true,
+      },
       {
         source: "/whitepapers",
         destination: "https://www.smfclearinghouse.com/whitepapers",
@@ -55,19 +105,15 @@ const nextConfig = {
         destination: "https://www.smfclearinghouse.com/llms/:path*",
         permanent: true,
       },
+      // Retired lab routes. Services is no longer a product surface.
       {
         source: "/services",
         destination: "/",
         permanent: true,
       },
       {
-        source: "/services/:slug",
-        destination: "https://www.smfclearinghouse.com/services/:slug",
-        permanent: true,
-      },
-      {
-        source: "/services/:slug/:path*",
-        destination: "https://www.smfclearinghouse.com/services/:slug/:path*",
+        source: "/services/:path*",
+        destination: "/",
         permanent: true,
       },
       {
@@ -150,14 +196,26 @@ const nextConfig = {
         destination: "https://www.smfclearinghouse.com/:path*",
         permanent: true,
       },
-      // Legacy /blog posts live on the clearinghouse. /blog itself is gone with the reorg.
+      // Blog index and retired research/newsletter/books routes land on the
+      // Clearinghouse journal or the public catalog. Do not chain through
+      // deleted App Router pages.
+      {
+        source: "/blog",
+        destination: "https://www.smfclearinghouse.com/blog/",
+        permanent: true,
+      },
       {
         source: "/blog/:slug*",
         destination: "https://www.smfclearinghouse.com/blog/:slug*",
         permanent: true,
       },
-      // Publication route consolidation: old top-level routes → /publications/[name]
-      // The Signal archive moved to the Clearinghouse. Do not chain through /publications.
+      // Publication index. Series child redirects below stay on their
+      // Clearinghouse series and post URLs.
+      {
+        source: "/publications",
+        destination: "https://www.smfclearinghouse.com/blog/",
+        permanent: true,
+      },
       {
         source: "/publications/the-signal",
         destination: "https://www.smfclearinghouse.com/blog/series/signal/",
@@ -175,6 +233,26 @@ const nextConfig = {
       },
       {
         source: "/the-signal/:slug",
+        destination: "https://www.smfclearinghouse.com/blog/:slug/",
+        permanent: true,
+      },
+      {
+        source: "/the-edge",
+        destination: "https://www.smfclearinghouse.com/blog/series/edge/",
+        permanent: true,
+      },
+      {
+        source: "/the-edge/:slug",
+        destination: "https://www.smfclearinghouse.com/blog/:slug/",
+        permanent: true,
+      },
+      {
+        source: "/publications/the-edge",
+        destination: "https://www.smfclearinghouse.com/blog/series/edge/",
+        permanent: true,
+      },
+      {
+        source: "/publications/the-edge/:slug",
         destination: "https://www.smfclearinghouse.com/blog/:slug/",
         permanent: true,
       },
@@ -218,6 +296,43 @@ const nextConfig = {
         destination: "https://www.smfclearinghouse.com/blog/:slug/",
         permanent: true,
       },
+      // Retired surfaces.
+      {
+        source: "/research",
+        destination: "https://www.smfclearinghouse.com/blog/",
+        permanent: true,
+      },
+      {
+        source: "/research/:path*",
+        destination: "https://www.smfclearinghouse.com/blog/",
+        permanent: true,
+      },
+      {
+        source: "/newsletter",
+        destination: "https://www.smfclearinghouse.com/blog/",
+        permanent: true,
+      },
+      {
+        source: "/newsletter/:path*",
+        destination: "https://www.smfclearinghouse.com/blog/",
+        permanent: true,
+      },
+      {
+        source: "/books",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/books/:path*",
+        destination: "/work",
+        permanent: true,
+      },
+      // Dashboard stub → field journal
+      {
+        source: "/dashboard",
+        destination: "https://www.smfclearinghouse.com/blog/",
+        permanent: true,
+      },
       // Archived technical series voices now live on the clearinghouse blog.
       {
         source: "/the-terminal/:slug*",
@@ -239,8 +354,8 @@ const nextConfig = {
         destination: "https://www.smfclearinghouse.com/blog/:slug*",
         permanent: true,
       },
-      // The Edge routes are intentionally absent so old /the-edge links 404.
-      // / and /privacy are the remaining first-party pages. /services redirects home.
+      // Live first-party routes: /, /fleets, /work, /about, /contact, /privacy.
+      // /services, /research, /publications, /newsletter, and /books redirect.
     ];
   },
 };
