@@ -6,6 +6,8 @@ import { Hairline, SectionIntro, SurfaceCard } from "@/components/shared/LabUI";
 import {
   ECOSYSTEM,
   FLEETS,
+  FOUNDER_X_HANDLE,
+  FOUNDER_X_URL,
   LAB_HIGHLIGHTS,
   LAB_PILLARS,
 } from "@/content/lib/lab";
@@ -21,31 +23,39 @@ function domainLabel(url: string) {
   return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 }
 
+function XIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-rd-hero relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <section className="bg-rd-hero relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
         <div className="bg-rd-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="bg-grain pointer-events-none absolute inset-0" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-forge-border-strong/80 bg-forge-surface-alt/85 px-4 py-1.5 backdrop-blur-md">
+              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-forge-border-strong/80 bg-forge-surface-alt/85 px-4 py-1.5 backdrop-blur-md">
                 <span className="signal-pulse h-2 w-2 rounded-full bg-data-cyan" aria-hidden="true" />
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-text-secondary">
                   SMF Works · AI R&amp;D Project Lab
                 </span>
               </div>
 
-              <h1 className="font-display text-balance bg-gradient-to-b from-[#ffffff] via-[#f1f5fb] to-[#b9c6dc] bg-clip-text text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-transparent sm:text-5xl md:text-6xl">
+              <h1 className="font-display text-balance bg-gradient-to-b from-[#ffffff] via-[#f1f5fb] to-[#b9c6dc] bg-clip-text text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-transparent sm:text-5xl md:text-[3.5rem]">
                 Research at the intersection of human judgment and autonomous AI.
               </h1>
 
-              <div className="hairline-signal mt-7 h-px w-36 opacity-85" aria-hidden="true" />
+              <div className="hairline-signal mt-6 h-px w-36 opacity-85" aria-hidden="true" />
 
-              <p className="text-pretty mt-7 max-w-2xl text-base leading-[1.8] text-text-muted sm:text-lg">
+              <p className="text-pretty mt-6 max-w-2xl text-base leading-[1.75] text-text-muted sm:text-lg">
                 SMF Works is an independent AI R&amp;D project lab studying
                 AI/human interaction and personal and organizational
                 transformation in the age of autonomous AI. Humans hold
@@ -54,8 +64,59 @@ export default function Home() {
                 publishing loops in the open.
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-3.5">
-                <Button href="/fleets">
+              {/* Front-and-center founder X engagement module */}
+              <div className="relative mt-7 overflow-hidden rounded-2xl border border-forge-ember/45 bg-gradient-to-br from-[#141a2b]/95 via-[#0d1220]/96 to-[#090d16]/98 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_40px_-20px_rgba(0,0,0,0.9),0_0_38px_-18px_rgba(245,166,35,0.28)] sm:p-6">
+                <div
+                  className="hairline-signal pointer-events-none absolute inset-x-0 top-0 h-px opacity-90"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute -top-16 -right-12 h-40 w-40 rounded-full bg-forge-ember/12 blur-3xl"
+                  aria-hidden="true"
+                />
+
+                <div className="relative">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-2">
+                      <span
+                        className="signal-pulse h-2 w-2 rounded-full bg-forge-ember"
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-forge-ember">
+                        Founder Direct · Live on X
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-forge-ember/35 bg-forge-ember/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forge-ember-bright">
+                      <XIcon className="h-3 w-3" />
+                      <span>{FOUNDER_X_HANDLE}</span>
+                    </span>
+                  </div>
+
+                  <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-text-primary sm:text-2xl">
+                    Talk with Michael Gannotti on X
+                  </h2>
+
+                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-text-secondary">
+                    Founder of SMF Works. Follow daily R&amp;D field notes,
+                    autonomous fleet tests, and open-source releases—or reply
+                    directly with questions, feedback, and lab ideas.
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <Button href={FOUNDER_X_URL} variant="primary" className="w-full sm:w-auto">
+                      <XIcon className="h-4 w-4 shrink-0" />
+                      <span>
+                        Engage Michael Gannotti on X ({FOUNDER_X_HANDLE})
+                      </span>
+                      <span aria-hidden="true">↗</span>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Secondary lab navigation */}
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Button href="/fleets" variant="secondary">
                   <span>Explore the fleets</span>
                   <span aria-hidden="true">→</span>
                 </Button>
@@ -284,11 +345,11 @@ export default function Home() {
           <SectionIntro
             eyebrow="Leadership"
             title="Humans hold the mandate"
-            body="Michael Gannotti and Mary Gannotti set direction, architecture, and operating discipline. Autonomous fleets execute inside those bounds."
+            body="Michael Gannotti sets direction, architecture, and governance. Autonomous fleets execute inside those bounds."
             align="left"
             tone="cyan"
           />
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="max-w-xl">
             <SurfaceCard tone="copper">
               <div className="mb-4 flex items-center gap-3.5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-forge-ember/40 bg-forge-ember/12 font-display text-sm font-bold text-forge-ember">
@@ -296,7 +357,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forge-ember">
-                    Founder / Principal AI
+                    Founder
                   </p>
                   <h3 className="font-display text-xl font-semibold text-text-primary">
                     Michael Gannotti
@@ -308,26 +369,18 @@ export default function Home() {
                 between what an autonomous agent may execute and what a human
                 must review and decide.
               </p>
-            </SurfaceCard>
-            <SurfaceCard tone="cyan">
-              <div className="mb-4 flex items-center gap-3.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-data-cyan/40 bg-data-cyan/12 font-display text-sm font-bold text-data-cyan">
-                  MG
-                </div>
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-data-cyan">
-                    Chief Operating Officer
-                  </p>
-                  <h3 className="font-display text-xl font-semibold text-text-primary">
-                    Mary Gannotti
-                  </h3>
-                </div>
+              <div className="mt-4 border-t border-forge-border/70 pt-3.5">
+                <a
+                  href={FOUNDER_X_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-medium text-forge-ember transition-colors hover:text-forge-ember-bright"
+                >
+                  <XIcon className="h-3.5 w-3.5" />
+                  <span>Engage on X · {FOUNDER_X_HANDLE}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
-              <p className="text-sm leading-relaxed text-text-muted">
-                Holds operating discipline for the lab: how fleets are tasked,
-                how work is inspected, and how the organization stays
-                accountable for what it ships.
-              </p>
             </SurfaceCard>
           </div>
           <div className="mt-8">
