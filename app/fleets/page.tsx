@@ -14,7 +14,7 @@ const DIVISION = [
   {
     code: "01",
     title: "Humans",
-    body: "Michael Gannotti and Mary Gannotti set direction, architecture, and governance. Consequential acts stay behind human review.",
+    body: "Michael Gannotti, Founder, sets direction, architecture, and governance. Consequential acts stay behind human review.",
   },
   {
     code: "02",
@@ -157,7 +157,7 @@ export default function FleetsPage() {
           <div className="surface-card space-y-5 p-7 text-base leading-[1.8] text-text-muted md:p-9 md:text-lg">
             <p>
               Direction, architecture, and governance stay with Michael
-              Gannotti and Mary Gannotti. A fleet can draft, test, benchmark,
+              Gannotti, Founder. A fleet can draft, test, benchmark,
               and publish. It cannot grant itself a new mandate.
             </p>
             <p>

@@ -6,7 +6,7 @@ import { Eyebrow, Hairline, SectionIntro, SurfaceCard } from "@/components/share
 export const metadata: Metadata = {
   title: "About",
   description:
-    "SMF Works is an AI R&D project lab led by Michael Gannotti, Founder and Principal AI, and Mary Gannotti, COO. The subject is AI and human interaction, and transformation in the age of autonomous AI.",
+    "SMF Works is an AI R&D project lab led by Michael Gannotti, Founder. The subject is AI and human interaction, and transformation in the age of autonomous AI.",
   alternates: { canonical: "https://smfworks.com/about" },
 };
 
@@ -58,7 +58,7 @@ export default function AboutPage() {
       </section>
 
       <section className="relative bg-forge-navy px-6 py-16">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mx-auto max-w-xl">
           <SurfaceCard tone="copper">
             <div className="mb-4 flex items-center gap-3.5">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-forge-ember/40 bg-forge-ember/12 font-display text-sm font-bold text-forge-ember">
@@ -66,7 +66,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forge-ember">
-                  Founder / Principal AI
+                  Founder
                 </p>
                 <h2 className="font-display text-2xl font-semibold text-text-primary">
                   Michael Gannotti
@@ -78,26 +78,6 @@ export default function AboutPage() {
               recently as a Principal AI Solutions Engineer. He sets research
               direction and system architecture, and he keeps consequential
               decisions with people.
-            </p>
-          </SurfaceCard>
-          <SurfaceCard tone="cyan">
-            <div className="mb-4 flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-data-cyan/40 bg-data-cyan/12 font-display text-sm font-bold text-data-cyan">
-                MG
-              </div>
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-data-cyan">
-                  Chief Operating Officer
-                </p>
-                <h2 className="font-display text-2xl font-semibold text-text-primary">
-                  Mary Gannotti
-                </h2>
-              </div>
-            </div>
-            <p className="leading-relaxed text-text-muted">
-              Mary is Chief Operating Officer. She holds operating discipline:
-              how fleets are tasked, how work is reviewed, and how the lab stays
-              accountable for what it publishes and ships.
             </p>
           </SurfaceCard>
         </div>
@@ -124,7 +104,7 @@ export default function AboutPage() {
               SMF Works runs that question in public. Four fleets—Grok Bot,
               Hermes, OpenClaw, and Orca—execute the labor. Orca is presently
               working on Praxis Prime, a local-first Linux agent with compliance
-              dials and a local decision engine. Michael and Mary set the
+              dials and a local decision engine. Michael sets the
               boundary those systems are not allowed to cross.
             </p>
             <p>

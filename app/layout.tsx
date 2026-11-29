@@ -121,22 +121,19 @@ const jsonLd = {
       founder: {
         "@id": "https://smfworks.com/#founder",
       },
-      employee: {
-        "@id": "https://smfworks.com/#coo",
-      },
     },
     {
       "@type": "Person",
       "@id": "https://smfworks.com/#founder",
       name: "Michael Gannotti",
-      jobTitle: "Founder / Principal AI",
+      jobTitle: "Founder",
       worksFor: {
         "@id": "https://smfworks.com/#organization",
       },
       url: "https://smfworks.com/about",
       sameAs: ["https://x.com/MichaelGannotti"],
       description:
-        "Founder and Principal AI at SMF Works. Sets direction, architecture, and governance for an AI R&D project lab.",
+        "Founder of SMF Works. Sets direction, architecture, and governance for an AI R&D project lab.",
       knowsAbout: [
         "Artificial Intelligence",
         "Autonomous AI Agents",
@@ -144,18 +141,6 @@ const jsonLd = {
         "Human-AI Interaction",
         "Organizational Transformation",
       ],
-    },
-    {
-      "@type": "Person",
-      "@id": "https://smfworks.com/#coo",
-      name: "Mary Gannotti",
-      jobTitle: "COO",
-      worksFor: {
-        "@id": "https://smfworks.com/#organization",
-      },
-      url: "https://smfworks.com/about",
-      description:
-        "Chief Operating Officer at SMF Works. Holds operating discipline for the AI R&D project lab.",
     },
     {
       "@type": "WebSite",
@@ -186,7 +171,7 @@ const faqJsonLd = {
       name: "Who leads the lab?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Michael Gannotti is Founder and Principal AI. Mary Gannotti is COO. They set direction and governance. The fleets do not.",
+        text: "Michael Gannotti is Founder. He sets direction and governance. The fleets do not.",
       },
     },
     {

@@ -35,14 +35,10 @@ export default function LabTopology() {
           </span>
           <span className="font-mono text-[10px] text-text-dim">MANDATE</span>
         </div>
-        <div className="mt-2.5 grid grid-cols-2 gap-2.5 text-xs">
+        <div className="mt-2.5 text-xs">
           <div className="rounded-lg border border-forge-border bg-forge-navy/80 px-3 py-2">
             <p className="font-display font-semibold text-text-primary">Michael Gannotti</p>
-            <p className="mt-0.5 font-mono text-[10px] text-text-dim">Principal AI</p>
-          </div>
-          <div className="rounded-lg border border-forge-border bg-forge-navy/80 px-3 py-2">
-            <p className="font-display font-semibold text-text-primary">Mary Gannotti</p>
-            <p className="mt-0.5 font-mono text-[10px] text-text-dim">COO</p>
+            <p className="mt-0.5 font-mono text-[10px] text-text-dim">Founder</p>
           </div>
         </div>
       </div>
