@@ -443,9 +443,9 @@ export const GROK_BOT_TEMPLATES: GrokBotTemplate[] = [
   },
   {
     name: "Builder Prime",
-    addUrl: "https://x.ai/bot/d6K1Vjvj9WSLCoE8BwhZC",
+    addUrl: "https://x.ai/bot/W_emQTXhJxJWJOi-c3hjD",
     summary:
-      "The builder half of a two-bot coding team. Pair with Gatekeeper Prime: plans changes, writes code and tests, opens PRs, and fixes review findings. Never merges and never pushes to main.",
+      "A programmer bot for application development, web and full stack development, custom Omarchy Linux development and iOS development. It builds one tested slice at a time, opens pull requests, ships to preview deployments or TestFlight, and never merges, publishes, deploys to production or spends money without your yes.",
   },
   {
     name: "Content Cascade",
@@ -487,7 +487,7 @@ export const GROK_BOT_TEMPLATES: GrokBotTemplate[] = [
     name: "Gatekeeper Prime",
     addUrl: "https://x.ai/bot/re7nU5kngjZPu3qNtvzUx",
     summary:
-      "The reviewer half of a two-bot coding team. Pair with Builder Prime: reviews every pull request in public, demands proof that fixes work, and merges only on your yes.",
+      "The reviewer for your GitHub repos, in one bot. Each weekday morning it sends one short digest of new PRs, issues and comments with a merge, request changes, or close verdict on each PR; it reviews every PR in public, demands proof that fixes work, and merges only on your explicit yes. Works alone or as the reviewer half of a two-bot team with Builder Prime.",
   },
   {
     name: "GitHub PR Desk",
