@@ -10,10 +10,20 @@ import {
   FOUNDER_X_URL,
 } from "@/content/lib/lab";
 
+const PAGE_TITLE = "SMF Works: human-AI research lab for autonomous agents";
+const PAGE_DESCRIPTION =
+  "SMF Works is a human-AI research lab and project led by Michael Gannotti. Results publish at SMF Clearinghouse, SMF WisdomForge, and Agent Shootout.";
+const OG_IMAGE = {
+  url: "https://smfworks.com/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "SMF Works, a human-AI research lab and project",
+} as const;
+const HOME_UPDATED = "November 30, 2026";
+
 export const metadata: Metadata = {
-  title: { absolute: "SMF Works | AI R&D Project Lab" },
-  description:
-    "SMF Works is an AI R&D project lab led by founder Michael Gannotti. Daily research lives at SMF Clearinghouse.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "https://smfworks.com" },
   robots: {
     index: true,
@@ -27,10 +37,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SMF Works | AI R&D Project Lab",
-    description:
-      "SMF Works is an AI R&D project lab led by founder Michael Gannotti. Daily research lives at SMF Clearinghouse.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
     url: "https://smfworks.com",
+    siteName: "SMF Works",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -74,16 +92,36 @@ const FAQ = [
     answer:
       "Daily research lives at SMF Clearinghouse. Human learning lives at SMF WisdomForge. Head-to-head evaluations live at Agent Shootout. Open-source tools, templates, benchmarks, and books live on GitHub under smfworks.",
   },
+  {
+    question: "Is SMF Works a company?",
+    answer:
+      "No. SMF Works is a human-AI research lab and project. It does not sell products or services. Its research is published at SMF Clearinghouse, SMF WisdomForge, Agent Shootout, and on GitHub.",
+  },
+];
+
+const SELECTED_RESEARCH = [
+  {
+    date: "November 27, 2026",
+    title: "Agent Shootout leaderboard",
+    line: "10 shootouts scored. The latest is the November 27 holiday-flying check.",
+    href: "https://agentshootout.com/leaderboard/",
+  },
+  {
+    date: "November 20, 2026",
+    title: "SMF Works books",
+    line: "Public collection in the smf-works-books repository.",
+    href: "https://github.com/smfworks/smf-works-books",
+  },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ResearchOrganization"],
       "@id": "https://smfworks.com/#organization",
       name: "SMF Works",
-      alternateName: ["SMF Works", "SMF Works AI R&D Project Lab"],
+      alternateName: ["SMF Works", PAGE_TITLE],
       url: "https://smfworks.com",
       logo: "https://smfworks.com/smf-logo.png",
       image: "https://smfworks.com/og-image.jpg",
@@ -112,7 +150,11 @@ const jsonLd = {
         "@id": "https://smfworks.com/#organization",
       },
       url: "https://smfworks.com/#founder",
-      sameAs: ["https://x.com/MichaelGannotti"],
+      sameAs: [
+        "https://x.com/MichaelGannotti",
+        "https://github.com/smfworks",
+        "https://www.linkedin.com/in/mikegannotti",
+      ],
       description:
         "Founder of SMF Works. Sets direction, architecture, and governance for an AI R&D project lab.",
       knowsAbout: [
@@ -131,6 +173,27 @@ const jsonLd = {
       publisher: {
         "@id": "https://smfworks.com/#organization",
       },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.smfclearinghouse.com/#website",
+      name: "SMF Clearinghouse",
+      url: "https://www.smfclearinghouse.com/",
+      publisher: { "@id": "https://smfworks.com/#organization" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://smfwisdomforge.com/#website",
+      name: "SMF WisdomForge",
+      url: "https://smfwisdomforge.com/",
+      publisher: { "@id": "https://smfworks.com/#organization" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://agentshootout.com/#website",
+      name: "Agent Shootout",
+      url: "https://agentshootout.com/",
+      publisher: { "@id": "https://smfworks.com/#organization" },
     },
   ],
 };
@@ -182,7 +245,7 @@ export default function Home() {
               <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-forge-border-strong/80 bg-forge-surface-alt/85 px-4 py-1.5 backdrop-blur-md">
                 <span className="signal-pulse h-2 w-2 rounded-full bg-data-cyan" aria-hidden="true" />
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-text-secondary">
-                  SMF Works · AI R&amp;D Project Lab
+                  SMF Works · human-AI research lab for autonomous agents
                 </span>
               </div>
 
@@ -345,6 +408,33 @@ export default function Home() {
 
       <Hairline />
 
+      <section id="research" className="section-padding relative scroll-mt-24 bg-forge-navy px-6">
+        <div className="mx-auto max-w-3xl">
+          <SectionIntro
+            eyebrow="Research"
+            title="Selected research"
+            body="Outbound links only. Dates are the dates on the work, not a build time."
+            align="left"
+            tone="cyan"
+          />
+          <div className="space-y-5">
+            {SELECTED_RESEARCH.map((item) => (
+              <SurfaceCard key={item.href} href={item.href} tone="cyan">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-data-cyan">
+                  {item.date}
+                </p>
+                <h3 className="font-display mt-2 text-lg font-semibold text-text-primary">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.line}</p>
+              </SurfaceCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Hairline />
+
       <section id="faq" className="section-padding relative scroll-mt-24 bg-forge-navy px-6">
         <div className="mx-auto max-w-3xl">
           <SectionIntro
@@ -363,6 +453,9 @@ export default function Home() {
               </SurfaceCard>
             ))}
           </div>
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.16em] text-text-dim">
+            Last updated: {HOME_UPDATED}
+          </p>
         </div>
       </section>
 

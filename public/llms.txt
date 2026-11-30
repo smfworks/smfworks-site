@@ -1,6 +1,6 @@
 # SMF Works
 
-> SMF Works is an AI R&D project lab focused on AI and human interaction, and on personal and organizational transformation in the age of autonomous AI.
+> SMF Works is a human-AI research lab and project led by Michael Gannotti. Results publish at SMF Clearinghouse, SMF WisdomForge, and Agent Shootout.
 
 Canonical: https://smfworks.com
 

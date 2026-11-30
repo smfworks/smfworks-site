@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CONTACT_EMAIL } from "@/content/lib/lab";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: { absolute: "Privacy Policy | SMF Works" },
   description:
     "Privacy notice for smfworks.com. Contact is email only. The site uses Google Analytics.",
   alternates: { canonical: "https://smfworks.com/privacy" },
@@ -15,6 +15,23 @@ export const metadata: Metadata = {
     description:
       "Privacy notice for smfworks.com. Contact is email only. The site uses Google Analytics.",
     url: "https://smfworks.com/privacy",
+    siteName: "SMF Works",
+    type: "website",
+    images: [
+      {
+        url: "https://smfworks.com/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SMF Works, a human-AI research lab and project",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | SMF Works",
+    description:
+      "Privacy notice for smfworks.com. Contact is email only. The site uses Google Analytics.",
+    images: ["https://smfworks.com/og-image.jpg"],
   },
 };
 

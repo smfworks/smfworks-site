@@ -29,7 +29,7 @@ const nextConfig = {
       },
       {
         source: "/the-signal/testing-minimax-m3-frontier-model-one-morning",
-        destination: "/drj/testing-minimax-m3-frontier-model-one-morning",
+        destination: "https://www.smfclearinghouse.com/blog/testing-minimax-m3-frontier-model-one-morning/",
         permanent: true,
       },
       // Canonical site reshaping: company/project content lives on smfworks.com;
@@ -86,7 +86,7 @@ const nextConfig = {
       },
       {
         source: "/whitepapers",
-        destination: "https://www.smfclearinghouse.com/whitepapers",
+        destination: "https://www.smfclearinghouse.com/whitepapers/",
         permanent: true,
       },
       {
@@ -206,7 +206,7 @@ const nextConfig = {
       },
       {
         source: "/blog/:slug*",
-        destination: "https://www.smfclearinghouse.com/blog/:slug*",
+        destination: "https://www.smfclearinghouse.com/blog/:slug*/",
         permanent: true,
       },
       // Publication index. Series child redirects below stay on their
@@ -377,22 +377,22 @@ const nextConfig = {
       // Archived technical series voices now live on the clearinghouse blog.
       {
         source: "/the-terminal/:slug*",
-        destination: "https://www.smfclearinghouse.com/blog/:slug*",
+        destination: "https://www.smfclearinghouse.com/blog/:slug*/",
         permanent: true,
       },
       {
         source: "/drj/:slug*",
-        destination: "https://www.smfclearinghouse.com/blog/:slug*",
+        destination: "https://www.smfclearinghouse.com/blog/:slug*/",
         permanent: true,
       },
       {
         source: "/jeffs-journal/:slug*",
-        destination: "https://www.smfclearinghouse.com/blog/:slug*",
+        destination: "https://www.smfclearinghouse.com/blog/:slug*/",
         permanent: true,
       },
       {
         source: "/liams-landing/:slug*",
-        destination: "https://www.smfclearinghouse.com/blog/:slug*",
+        destination: "https://www.smfclearinghouse.com/blog/:slug*/",
         permanent: true,
       },
       // Live first-party routes: / and /privacy.
