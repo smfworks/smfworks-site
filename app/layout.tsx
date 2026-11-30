@@ -28,11 +28,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "SMF Works | AI R&D Project Lab",
+    default: "SMF Works: human-AI research lab for autonomous agents",
     template: "%s | SMF Works",
   },
   description:
-    "SMF Works is an AI R&D project lab focused on AI and human interaction, and on personal and organizational transformation in the age of autonomous AI.",
+    "SMF Works is a human-AI research lab and project led by Michael Gannotti. Results publish at SMF Clearinghouse, SMF WisdomForge, and Agent Shootout.",
   keywords: [
     "AI R&D lab",
     "AI human interaction",
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   creator: "SMF Works",
   publisher: "SMF Works",
   openGraph: {
-    title: "SMF Works | AI R&D Project Lab",
+    title: "SMF Works: human-AI research lab for autonomous agents",
     description:
-      "An AI R&D project lab at the intersection of AI and human interaction, and personal and organizational transformation in the age of autonomous AI.",
+      "SMF Works is a human-AI research lab and project led by Michael Gannotti. Results publish at SMF Clearinghouse, SMF WisdomForge, and Agent Shootout.",
     url: "https://smfworks.com",
     siteName: "SMF Works",
     type: "website",
@@ -62,15 +62,15 @@ export const metadata: Metadata = {
         url: "https://smfworks.com/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "SMF Works — AI R&D Project Lab",
+        alt: "SMF Works, a human-AI research lab and project",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SMF Works | AI R&D Project Lab",
+    title: "SMF Works: human-AI research lab for autonomous agents",
     description:
-      "AI R&D on human interaction and transformation in the age of autonomous AI. Four agent fleets. Open tools.",
+      "SMF Works is a human-AI research lab and project led by Michael Gannotti. Results publish at SMF Clearinghouse, SMF WisdomForge, and Agent Shootout.",
     images: ["https://smfworks.com/og-image.jpg"],
     creator: "@MichaelGannotti",
     site: "@MichaelGannotti",

@@ -1,10 +1,18 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   return [
-    { url: "https://smfworks.com", lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: "https://smfworks.com/privacy", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: "https://smfworks.com",
+      lastModified: "2026-11-30",
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: "https://smfworks.com/privacy",
+      lastModified: "2026-11-29",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }
