@@ -36,52 +36,52 @@ const nextConfig = {
       // clearinghouse catalog and tools live on smfclearinghouse.com.
       {
         source: "/projects",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/projects/:path*",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/dev",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/dev/:path*",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/skills-archived",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/skills-archived/:path*",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/services-archived",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/services-archived/:path*",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/pay-archived",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/pay-archived/:path*",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
@@ -319,12 +319,53 @@ const nextConfig = {
       },
       {
         source: "/books",
-        destination: "/work",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       {
         source: "/books/:path*",
-        destination: "/work",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      // Collapsed first-party routes. One hop to the apex. /privacy stays a page.
+      {
+        source: "/fleets",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      {
+        source: "/fleets/:path*",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      {
+        source: "/work/:path*",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      {
+        source: "/about",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      {
+        source: "/about/:path*",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      {
+        source: "/contact",
+        destination: "https://smfworks.com/",
+        permanent: true,
+      },
+      {
+        source: "/contact/:path*",
+        destination: "https://smfworks.com/",
         permanent: true,
       },
       // Dashboard stub → field journal
@@ -354,8 +395,9 @@ const nextConfig = {
         destination: "https://www.smfclearinghouse.com/blog/:slug*",
         permanent: true,
       },
-      // Live first-party routes: /, /fleets, /work, /about, /contact, /privacy.
-      // /services, /research, /publications, /newsletter, and /books redirect.
+      // Live first-party routes: / and /privacy.
+      // /fleets, /work, /about, and /contact redirect to the apex.
+      // Clearinghouse destinations are unchanged.
     ];
   },
 };

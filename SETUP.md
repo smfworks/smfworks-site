@@ -1,6 +1,8 @@
 # SMF Works — Form Setup Guide
 
-This document covers the one-time setup required to activate the newsletter signup and contact forms.
+This document covers the one-time setup required to activate the newsletter signup.
+
+The contact form and `/api/contact` are removed. Contact is email only: michael@smfworks.com.
 
 ---
 
@@ -9,7 +11,6 @@ This document covers the one-time setup required to activate the newsletter sign
 | Form | Backend | What it does |
 |------|---------|--------------|
 | Newsletter signup | Google Sheets API | Adds email + timestamp to subscriber sheet |
-| Contact inquiry | Resend | Emails michael@smfworks.com with inquiry details |
 
 ---
 
@@ -77,21 +78,12 @@ npm run dev
 - Check that `GOOGLE_SERVICE_ACCOUNT_KEY` is set in Vercel and is valid JSON
 - Check that the service account email has Editor access to the sheet
 
-**Contact form returns 500:**
-- Check that `RESEND_API_KEY` is set in Vercel
-- Check Resend dashboard for send logs and errors
-
-**Emails landing in spam:**
-- Complete domain verification in Resend (Step 1 above)
-- This ensures emails come from `noreply@smfworks.com` with proper DKIM signing
-
 ---
 
 ## Architecture Notes
 
 ```
 Browser → POST /api/subscribe → Google Sheets API (service account) → append row
-Browser → POST /api/contact   → Resend API → email to michael@smfworks.com
 ```
 
 All API routes are Next.js Route Handlers deployed as Vercel serverless functions.

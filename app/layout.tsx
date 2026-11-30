@@ -49,17 +49,6 @@ export const metadata: Metadata = {
   authors: [{ name: "SMF Works", url: "https://smfworks.com" }],
   creator: "SMF Works",
   publisher: "SMF Works",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
   openGraph: {
     title: "SMF Works | AI R&D Project Lab",
     description:
@@ -86,111 +75,10 @@ export const metadata: Metadata = {
     creator: "@MichaelGannotti",
     site: "@MichaelGannotti",
   },
-  alternates: {
-    canonical: "https://smfworks.com",
-  },
   metadataBase: new URL("https://smfworks.com"),
   verification: {
     google: "PHo6OlaY6yCOdxkxkgEdOHNOybiFvSP8Y8A6Ou1DYOg",
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://smfworks.com/#organization",
-      name: "SMF Works",
-      alternateName: ["SMF Works", "SMF Works AI R&D Project Lab"],
-      url: "https://smfworks.com",
-      logo: "https://smfworks.com/smf-logo.png",
-      image: "https://smfworks.com/og-image.jpg",
-      description:
-        "An AI R&D project lab focused on AI and human interaction, and on personal and organizational transformation in the age of autonomous AI.",
-      areaServed: {
-        "@type": "Country",
-        name: "United States",
-      },
-      sameAs: [
-        "https://x.com/MichaelGannotti",
-        "https://github.com/smfworks",
-        "https://www.linkedin.com/in/mikegannotti",
-      ],
-      email: "michael@smfworks.com",
-      founder: {
-        "@id": "https://smfworks.com/#founder",
-      },
-    },
-    {
-      "@type": "Person",
-      "@id": "https://smfworks.com/#founder",
-      name: "Michael Gannotti",
-      jobTitle: "Founder",
-      worksFor: {
-        "@id": "https://smfworks.com/#organization",
-      },
-      url: "https://smfworks.com/about",
-      sameAs: ["https://x.com/MichaelGannotti"],
-      description:
-        "Founder of SMF Works. Sets direction, architecture, and governance for an AI R&D project lab.",
-      knowsAbout: [
-        "Artificial Intelligence",
-        "Autonomous AI Agents",
-        "AI Architecture",
-        "Human-AI Interaction",
-        "Organizational Transformation",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://smfworks.com/#website",
-      url: "https://smfworks.com",
-      name: "SMF Works",
-      publisher: {
-        "@id": "https://smfworks.com/#organization",
-      },
-    },
-  ],
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is SMF Works?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "SMF Works is an AI R&D project lab focused on AI and human interaction, and on personal and organizational transformation in the age of autonomous AI. Humans set direction, architecture, and governance. Autonomous agent fleets execute the research, engineering, benchmarking, and publishing loops.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Who leads the lab?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Michael Gannotti is Founder. He sets direction and governance. The fleets do not.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What fleets does the lab run?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Four fleets: Grok Bot for coding, media, and production; Hermes for persistent self-improving specialists; OpenClaw for local-first gateway and workflow agents; and Orca, an open-source orchestrator for parallel coding-agent fleets. Orca is presently working on Praxis Prime.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where does the lab publish?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Daily research lives at SMF Clearinghouse. Human learning lives at SMF WisdomForge. Head-to-head evaluations live at Agent Shootout. Open-source tools, templates, benchmarks, and books live on GitHub under smfworks.",
-      },
-    },
-  ],
 };
 
 export default function RootLayout({
@@ -205,14 +93,6 @@ export default function RootLayout({
     >
       <head>
         <GoogleAnalytics />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
       </head>
       <body className="min-h-full flex flex-col bg-forge-navy text-text-primary antialiased font-body selection:bg-forge-ember/25 selection:text-text-primary">
         <Nav />

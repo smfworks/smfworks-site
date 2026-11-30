@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { SUPPORT_THE_LAB_URL } from "@/content/lib/lab";
+import { SUPPORT_THE_LAB_URL, CONTACT_EMAIL } from "@/content/lib/lab";
 
 const SOCIAL_LINKS = [
   {
@@ -86,10 +86,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                { href: "/fleets", label: "Fleets" },
-                { href: "/work", label: "Work" },
-                { href: "/about", label: "About" },
-                { href: "/contact", label: "Contact" },
+                { href: "/#fleets", label: "Fleets" },
+                { href: "/#work", label: "Work" },
+                { href: "/#about", label: "About" },
+                { href: "/#contact", label: "Contact" },
                 { href: "/privacy", label: "Privacy" },
               ].map((item) => (
                 <li key={item.href}>
@@ -145,10 +145,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:michael@smfworks.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="text-text-muted transition-colors hover:text-text-primary"
                 >
-                  michael@smfworks.com
+                  {CONTACT_EMAIL}
                 </a>
               </li>
               <li>

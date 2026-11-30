@@ -6,11 +6,13 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const INTERNAL = [
-  { href: "/fleets", label: "Fleets" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#fleets", label: "Fleets" },
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
+
+const PRIVACY = { href: "/privacy", label: "Privacy" };
 
 const ECOSYSTEM = [
   { href: "https://www.smfclearinghouse.com", label: "SMF Clearinghouse" },
@@ -129,6 +131,18 @@ export default function Nav() {
               );
             })}
 
+            <Link
+              href={PRIVACY.href}
+              aria-current={isActivePath(pathname, PRIVACY.href) ? "page" : undefined}
+              className={`rounded-lg px-3 py-1.5 font-display text-[13.5px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forge-ember ${
+                isActivePath(pathname, PRIVACY.href)
+                  ? "bg-forge-surface-elevated text-text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                  : "text-text-muted hover:bg-forge-surface-elevated/70 hover:text-text-primary"
+              }`}
+            >
+              {PRIVACY.label}
+            </Link>
+
             <span className="mx-2 h-4 w-px bg-forge-border-strong" aria-hidden="true" />
 
             {ECOSYSTEM.map((link) => (
@@ -200,6 +214,19 @@ export default function Nav() {
                   </Link>
                 );
               })}
+
+              <Link
+                href={PRIVACY.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActivePath(pathname, PRIVACY.href) ? "page" : undefined}
+                className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 font-display text-sm font-medium transition-colors ${
+                  isActivePath(pathname, PRIVACY.href)
+                    ? "border border-data-cyan/30 bg-forge-surface-elevated text-text-primary"
+                    : "text-text-muted hover:bg-forge-surface-elevated/70 hover:text-text-primary"
+                }`}
+              >
+                {PRIVACY.label}
+              </Link>
 
               <div className="my-2 h-px bg-forge-border" aria-hidden="true" />
 

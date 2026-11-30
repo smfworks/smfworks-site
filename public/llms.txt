@@ -1,0 +1,24 @@
+# SMF Works
+
+> SMF Works is an AI R&D project lab focused on AI and human interaction, and on personal and organizational transformation in the age of autonomous AI.
+
+Canonical: https://smfworks.com
+
+## Where research lives
+
+- Daily research: https://www.smfclearinghouse.com
+- Human learning: https://smfwisdomforge.com
+- Head-to-head evaluations: https://agentshootout.com
+- Open source: https://github.com/smfworks
+
+## Contact
+
+- Email: michael@smfworks.com
+- X: https://x.com/MichaelGannotti
+
+## Pages
+
+- https://smfworks.com
+- https://smfworks.com/privacy is a real page, not a redirect.
+
+Retired paths, including /fleets, /work, /about, /contact, /projects, /dev, and /books, redirect to https://smfworks.com/.

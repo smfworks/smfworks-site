@@ -3,11 +3,9 @@ import { NextResponse } from "next/server";
 const INDEXNOW_KEY = "smfworks2026indexnow";
 const SITE_URL = "https://smfworks.com";
 
-// Dynamically build URL list — update when adding new blog posts or newsletter issues
+// Trimmed to the two live URLs. Do not call this route from deploy.
 function getAllUrls(): string[] {
-  const static_pages = ["/", "/fleets", "/work", "/about", "/contact", "/privacy"];
-
-  return static_pages.map((p) => `${SITE_URL}${p}`);
+  return [`${SITE_URL}/`, `${SITE_URL}/privacy`];
 }
 
 async function submitToIndexNow(urls: string[]) {

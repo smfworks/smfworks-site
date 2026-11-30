@@ -4,6 +4,7 @@ export const SUPPORT_THE_LAB_URL =
 
 export const FOUNDER_X_URL = "https://x.com/MichaelGannotti";
 export const FOUNDER_X_HANDLE = "@MichaelGannotti";
+export const CONTACT_EMAIL = "michael@smfworks.com";
 
 export const GROK_BOT_TEMPLATES_REPO_URL =
   "https://github.com/smfworks/grok-bot-templates";
