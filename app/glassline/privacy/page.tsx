@@ -56,7 +56,7 @@ export default function GlasslinePrivacyPage() {
               data.
             </li>
             <li>
-              The app does not ask for or use your device&apos;s location.
+              The app does not ask for or use your device's location.
             </li>
           </ul>
 
@@ -67,14 +67,28 @@ export default function GlasslinePrivacyPage() {
             Glassline keeps its data on your device: the public signals it has
             downloaded, your watchlists and settings, the pages you choose to
             capture, and the dossiers and briefs you build. This is saved in the
-            app&apos;s own storage on your device and in a storage area shared
+            app's own storage on your device and in a storage area shared
             only with the Glassline share extension and widget. It is not sent to
             SMF Works.
           </p>
           <p>
-            Your device&apos;s normal backups, if you have them turned on, may
+            Your device's normal backups, if you have them turned on, may
             include this saved data. That is controlled by you and Apple, not by
             SMF Works.
+          </p>
+
+          <h2 className="pt-3 font-display text-2xl font-bold text-text-primary">
+            Optional iCloud sync (Glassline Pro)
+          </h2>
+          <p>
+            If you subscribe to Glassline Pro and have iCloud enabled, you can
+            sync your watchlists, dossiers, and saved evidence across your own
+            Apple devices using your personal private iCloud database
+            (iCloud.com.smfworks.glassline). That private database is controlled
+            by your Apple Account and Apple's iCloud service; SMF Works
+            cannot read, access, or modify it. If you are not signed into iCloud
+            or turn sync off in Settings, Glassline keeps all data locally on
+            your device.
           </p>
 
           <h2 className="pt-3 font-display text-2xl font-bold text-text-primary">
@@ -110,7 +124,7 @@ export default function GlasslinePrivacyPage() {
             Weather Service require. This identifies the app, not you.
           </p>
           <p>
-            When you capture a public web page, or open a signal&apos;s source,
+            When you capture a public web page, or open a signal's source,
             your device connects to that website.
           </p>
 
@@ -119,10 +133,10 @@ export default function GlasslinePrivacyPage() {
           </h2>
           <p>
             The Location Brief lets you type a place or pick a preset. The place
-            you type is sent to Apple&apos;s map search to find its coordinates,
+            you type is sent to Apple's map search to find its coordinates,
             and the app then asks the relevant public crime and open-data
             sources about that area. Glassline uses Apple Maps to draw the map.
-            Apple&apos;s privacy policy applies to Apple&apos;s services.
+            Apple's privacy policy applies to Apple's services.
           </p>
 
           <h2 className="pt-3 font-display text-2xl font-bold text-text-primary">
@@ -144,7 +158,7 @@ export default function GlasslinePrivacyPage() {
             App Store, using your Apple Account. SMF Works does not receive or
             store your payment details. The app asks Apple, on your device,
             which subscriptions you have so it can unlock them, and it can ask
-            Apple to restore them. Apple&apos;s own privacy policy applies to
+            Apple to restore them. Apple's own privacy policy applies to
             these purchases.
           </p>
 
@@ -152,11 +166,13 @@ export default function GlasslinePrivacyPage() {
             Deleting your data
           </h2>
           <p>
-            Deleting the app removes its saved data from your device. You can
-            remove a saved FBI Crime Data Explorer key at any time with Remove
-            key in Settings, under Data Sources. Because SMF Works does not hold
-            your information, there is nothing for us to look up or delete for
-            you.
+            Deleting the app removes its saved data from your device. If you
+            used optional iCloud sync with Glassline Pro, you can manage or
+            delete Glassline's private iCloud data in your Apple device's
+            iCloud storage settings. You can remove a saved FBI Crime Data
+            Explorer key at any time with Remove key in Settings, under Data
+            Sources. Because SMF Works does not hold your information, there is
+            nothing for us to look up or delete for you.
           </p>
 
           <h2 className="pt-3 font-display text-2xl font-bold text-text-primary">
