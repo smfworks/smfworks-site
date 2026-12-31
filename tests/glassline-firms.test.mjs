@@ -297,3 +297,76 @@ test("a missing server key returns 503 without calling upstream", async () => {
   await expectError(await load()(), 503, "proxy_not_configured");
   assert.equal(calls.length, 0);
 });
+
+test("the regional size cap applies after rounding outward to whole degrees", async () => {
+  const call = load();
+  for (const area of [
+    "0.1,0,90.1,10",
+    "0,-45.1,10,44.9",
+    "-100.2,-20,-10.2,-10",
+    "10,-80.5,20,9.4",
+    "0,0,90.01,10",
+    "0,-10,10,80.01",
+    "0.2,0,90.5,10",
+  ]) {
+    await expectError(await call({ area }), 400, "area_too_large");
+  }
+  assert.equal(calls.length, 0);
+
+  const allowed = [
+    ["0,0,90,90", "0,0,90,90"],
+    ["-90,-90,0,0", "-90,-90,0,0"],
+    ["0.1,-45.9,89.9,43.1", "0,-46,90,44"],
+    ["-180,-90,-90,0", "-180,-90,-90,0"],
+    [WORLD, "-180,-90,180,90"],
+  ];
+  for (const [area] of allowed) {
+    assert.equal((await call({ area })).status, 200);
+  }
+  assert.deepEqual(calls, allowed.map(([, rounded]) => expected(rounded)));
+});
+
+test("an upstream timeout returns 502 after 8 seconds, before the function limit", async () => {
+  const config = JSON.parse(fs.readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+  const functionLimitMs = config.functions["app/api/**"].maxDuration * 1000;
+  let controller;
+  let requested;
+  mock.method(AbortSignal, "timeout", (ms) => {
+    requested = ms;
+    controller = new AbortController();
+    return controller.signal;
+  });
+
+  for (const phase of ["fetch", "body"]) {
+    const call = load();
+    requested = undefined;
+    let usedSignal;
+    globalThis.fetch = async (input, init) => {
+      calls.push(String(input));
+      usedSignal = init.signal;
+      const hang = () => new Promise((_, reject) => {
+        init.signal.addEventListener("abort", () => reject(init.signal.reason), { once: true });
+      });
+      if (phase === "fetch") return hang();
+      const response = new Response(CSV, { status: 200 });
+      response.text = hang;
+      return response;
+    };
+    const pending = call();
+    await new Promise((resolve) => setImmediate(resolve));
+    controller.abort(new DOMException("The operation timed out.", "TimeoutError"));
+    await expectError(await pending, 502, "upstream_unreachable");
+    assert.equal(usedSignal, controller.signal);
+    assert.equal(requested, 8000);
+    assert.ok(requested < functionLimitMs);
+
+    globalThis.fetch = async (input) => {
+      calls.push(String(input));
+      return new Response(CSV, { status: 200 });
+    };
+    const recovered = await call();
+    assert.equal(recovered.status, 200);
+    assert.equal(await recovered.text(), CSV);
+  }
+  assert.equal(calls.length, 4);
+});

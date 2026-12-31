@@ -16,7 +16,7 @@ import { NextRequest, NextResponse } from "next/server";
  * Data: NASA FIRMS, NASA ESDIS (CC0 unless marked otherwise). Acknowledge NASA; no implied endorsement.
  *
  * Areas are rounded outward to whole degrees. Regional areas may span at most 90 degrees in
- * longitude and 90 degrees in latitude. The exact world area is also allowed because the iOS app
+ * longitude and 90 degrees in latitude after rounding. The exact world area is also allowed because the iOS app
  * requests it by default. Areas must not cross the antimeridian; split those into two requests.
  *
  * Rate limits and the normalized cache live in process memory. Vercel can run several instances
@@ -139,11 +139,12 @@ function parseArea(raw: string): AreaResult {
   const world = west === -180 && south === -90 && east === 180 && north === 90;
   if (world) return { area: "-180,-90,180,90", world: true };
 
-  if (east - west > MAX_REGION_LON_SPAN || north - south > MAX_REGION_LAT_SPAN) {
-    return { error: "area_too_large" };
-  }
   const [w, e] = snap(west, east, -180, 180);
   const [s, n] = snap(south, north, -90, 90);
+  // Apply the cap to the area actually sent upstream, after rounding outward.
+  if (e - w > MAX_REGION_LON_SPAN || n - s > MAX_REGION_LAT_SPAN) {
+    return { error: "area_too_large" };
+  }
   return { area: [w, s, e, n].map(String).join(","), world: false };
 }
 
@@ -178,7 +179,7 @@ async function fetchUpstream(key: string, source: string, area: string, days: nu
   try {
     res = await fetch(upstream, {
       headers: { Accept: "text/csv", "User-Agent": "GlasslineApp FIRMS proxy (SMF Works)" },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(8000),
     });
   } catch {
     return { ok: false, error: "upstream_unreachable", status: 502 };
